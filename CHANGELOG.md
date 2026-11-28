@@ -7,6 +7,17 @@ Cargo's reading of [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [7.0.0] - 2026-11-28
+
+### Changed
+
+- **Breaking:** cosmic-pim-core watches calendar directories with notify 9.
+  `StoreError::Notify` carries a notify 9 `notify::Error`, so code that
+  names that type moves with it.
+- The minimum supported Rust version is 1.100.1, raised from 1.100.0. The
+  pinned toolchain and `rust-version` move together.
+- The crates require jiff 1.0.3 and cosmic-ext-nib-text 1.2.4.
+
 ## [6.0.0] - 2026-11-21
 
 ### Changed
