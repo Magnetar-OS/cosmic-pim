@@ -12,7 +12,7 @@ categories = ["authentication", "os::linux-apis"]
 readme = "../../README.md"
 
 [dependencies]
-cosmic-pim-core = { path = "../cosmic-pim-core", version = "7.0.0" }
+cosmic-pim-core = { path = "../cosmic-pim-core", version = "8.0.0" }
 
 # The OS keychain. On Linux this is secret-service (GNOME Keyring / KWallet).
 keyring = "4.2.0"
@@ -28,9 +28,9 @@ base64 = "0.23"
 
 # Token expiry. The same version core and every protocol crate use, so an
 # `expires_at` crossing a crate boundary is one type rather than a conversion.
-chrono = { version = "0.4.45", features = ["clock", "serde"] }
+chrono = { version = "0.4.46", features = ["clock", "serde"] }
 
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1"
 toml = "1.2"
 uuid = { version = "1.29.3", features = ["v4"] }

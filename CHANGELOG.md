@@ -7,6 +7,18 @@ Cargo's reading of [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [8.0.0] - 2026-12-16
+
+### Changed
+
+- **Breaking:** cosmic-pim-core and cosmic-pim-mail are built on rusqlite
+  0.44. `StoreError::Sqlite` carries a rusqlite 0.44 `rusqlite::Error`, and
+  an application linking rusqlite itself has to be on 0.44 too: two rusqlite
+  majors cannot share one bundled SQLite in a build.
+- cosmic-pim-mail signs and verifies with pgp 0.22. No pgp type is in its
+  API. The tests' `rand_pgp` stays on rand 0.8, the copy pgp 0.22 links.
+- The crates require jiff 1.1.1, chrono 0.4.46 and serde 1.0.230.
+
 ## [7.0.0] - 2026-11-28
 
 ### Changed

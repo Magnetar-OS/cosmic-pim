@@ -19,11 +19,11 @@ readme = "../../README.md"
 # --- time ---
 # chrono is the domain time type: both the iCalendar layer and `rrule` are
 # built on it.
-chrono = { version = "0.4.45", features = ["clock", "serde"] }
+chrono = { version = "0.4.46", features = ["clock", "serde"] }
 chrono-tz = "0.10.4"
 # Only for `local_timezone()`: jiff reads /etc/localtime and TZ. It is already
 # in the workspace graph via libcosmic's calendar widget, so this is free.
-jiff = "1.0.3"
+jiff = "1.1.1"
 
 # --- iCalendar / recurrence ---
 # calcard is the suite's single iCalendar/vCard parser. It replaced the
@@ -38,7 +38,7 @@ rrule = "0.14"
 # --- storage ---
 # `bundled` compiles SQLite from source so we never depend on the host's
 # libsqlite3 version.
-rusqlite = { version = "0.43", features = ["bundled", "chrono"] }
+rusqlite = { version = "0.44", features = ["bundled", "chrono"] }
 notify = "9.0"
 
 # --- misc ---
@@ -46,7 +46,7 @@ uuid = { version = "1.29", features = ["v4"] }
 thiserror = "2"
 tracing = "0.1"
 dirs = "7"
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 # The watcher hands debounced bursts to the UI over a tokio channel.
 tokio = { version = "1.54", features = ["sync", "time"] }
 
