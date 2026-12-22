@@ -18,7 +18,7 @@ readme = "../../README.md"
 # Atomic writes and the Contact model a sender resolves against. The mail crate
 # stands *beside* cosmic-pim-caldav rather than on it: IMAP is not a WebDAV
 # flavour and shares none of its plumbing.
-cosmic-pim-core = { path = "../cosmic-pim-core", version = "8.0.0" }
+cosmic-pim-core = { path = "../cosmic-pim-core", version = "8.0.1" }
 
 # The parser boundary. `mail-parser` reads; nothing here ever writes a message
 # back through it — the maildir file holds the server's RFC 5322 bytes verbatim,
@@ -26,10 +26,8 @@ cosmic-pim-core = { path = "../cosmic-pim-core", version = "8.0.0" }
 mail-parser = "1.0"
 
 # OpenPGP (RFC 4880) and PGP/MIME (RFC 3156). Verification and decryption
-# only — this crate never generates a key, so rpgp's `rand` requirement (it
-# is on 0.8, a major version behind everything else here) stays out of the
-# tree entirely.
-pgp = "0.22"
+# only — this crate never generates a key.
+pgp = "0.23"
 
 # IMAP. `default-features = false` + `native-tls` deliberately, matching the
 # donor: `imap` links native-tls and mixing TLS stacks in one binary is a
@@ -55,7 +53,7 @@ lettre = { version = "0.11", default-features = false, features = [
 reqwest = { version = "0.13", default-features = false, features = ["blocking", "native-tls"] }
 # Streaming pull parser for those documents, the same one cosmic-pim-caldav
 # uses for multistatus XML.
-quick-xml = "0.42.0"
+quick-xml = "0.43.0"
 
 # HTML → what a human would actually see. A real html5ever tree, not a
 # tag-stripper: hostile mail is precisely where parser-differential tricks live.
@@ -93,11 +91,10 @@ uuid = { version = "1.29", features = ["v4"] }
 
 [dev-dependencies]
 tempfile = "3"
-# Key generation and signing, for the PGP tests only. rpgp is on rand 0.8, a
-# major version behind the rest of the tree, so it is aliased and confined to
-# tests — the crate itself only ever verifies and decrypts, which needs no
-# randomness at all.
-rand_pgp = { package = "rand", version = "0.8" }
+# Key generation and signing, for the PGP tests only — the crate itself only
+# ever verifies and decrypts. Aliased because it has to be the rand rpgp
+# takes, which is not always the one the rest of the tree is on.
+rand_pgp = { package = "rand", version = "0.10" }
 # A real HTTP server for the JMAP end-to-end test — the same role tiny_http
 # plays for CalDAV. The IMAP and POP3 harnesses are hand-rolled because their
 # protocols are not HTTP.

@@ -7,6 +7,17 @@ Cargo's reading of [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [8.0.1] - 2026-12-22
+
+### Changed
+
+- cosmic-pim-mail signs and verifies with pgp 0.23, and the WebDAV and
+  autoconfig parsers run on quick-xml 0.43. Neither appears in a public type.
+  The tests' `rand_pgp` moves to rand 0.10, the copy pgp 0.23 links.
+  This takes rsa 0.9 (RUSTSEC-2023-0071) and crypto-bigint 0.5
+  (RUSTSEC-2026-0387) out of the tree.
+- The crates require tokio 1.55.
+
 ## [8.0.0] - 2026-12-16
 
 ### Changed

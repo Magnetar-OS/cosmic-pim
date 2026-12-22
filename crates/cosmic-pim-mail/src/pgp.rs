@@ -390,7 +390,7 @@ mod tests {
         SubkeyParamsBuilder,
     };
     use pgp::crypto::hash::HashAlgorithm;
-    use rand_pgp::thread_rng;
+    use rand_pgp::rng;
 
     /// A fresh Ed25519 identity. Generated rather than embedded so the tests
     /// exercise real signatures over real bytes — a fixture would prove only
@@ -410,7 +410,7 @@ mod tests {
             .primary_user_id(format!("Test <{email}>"))
             .subkeys(vec![signing.build().unwrap()]);
 
-        let secret: SignedSecretKey = params.build().unwrap().generate(thread_rng()).unwrap();
+        let secret: SignedSecretKey = params.build().unwrap().generate(&mut rng()).unwrap();
         let armored = SignedPublicKey::from(secret.clone())
             .to_armored_string(ArmorOptions::default())
             .unwrap();
@@ -442,7 +442,7 @@ mod tests {
                 &sub.key as &dyn pgp::types::SigningKey
             });
         let signature = DetachedSignature::sign_binary_data(
-            thread_rng(),
+            &mut rng(),
             &Box::new(signing),
             &Password::empty(),
             HashAlgorithm::Sha256,

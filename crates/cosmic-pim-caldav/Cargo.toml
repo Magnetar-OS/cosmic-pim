@@ -16,7 +16,7 @@ categories = ["network-programming", "date-and-time"]
 readme = "../../README.md"
 
 [dependencies]
-cosmic-pim-core = { path = "../cosmic-pim-core", version = "8.0.0" }
+cosmic-pim-core = { path = "../cosmic-pim-core", version = "8.0.1" }
 
 # Synchronous HTTP. The whole protocol layer is blocking by design: a sync
 # cycle is a sequence of dependent round trips with nothing to interleave, so
@@ -29,7 +29,7 @@ cosmic-pim-core = { path = "../cosmic-pim-core", version = "8.0.0" }
 reqwest = { version = "0.13", default-features = false, features = ["blocking", "native-tls"] }
 # Streaming pull parser. Multistatus responses are large and deeply nested, and
 # a DOM parser on a 5000-event listing is a needless allocation storm.
-quick-xml = "0.42.0"
+quick-xml = "0.43.0"
 # The same iCalendar parser cosmic-pim-core uses — the writeback patcher needs
 # the document's own VTIMEZONE blocks to resolve a TZID when it reformats a
 # time. Pinned together with core's copy on purpose: two versions here would
