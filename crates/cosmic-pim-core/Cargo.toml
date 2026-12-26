@@ -42,7 +42,7 @@ rusqlite = { version = "0.44", features = ["bundled", "chrono"] }
 notify = "9.0"
 
 # --- misc ---
-uuid = { version = "1.29", features = ["v4"] }
+uuid = { version = "1.30", features = ["v4"] }
 thiserror = "2"
 tracing = "0.1"
 dirs = "7"

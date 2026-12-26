@@ -7,6 +7,15 @@ Cargo's reading of [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [8.0.2] - 2026-12-26
+
+### Changed
+
+- The minimum supported Rust version is 1.101.0, raised from 1.100.1. The
+  pinned toolchain and `rust-version` move together.
+- cosmic-pim-mail requires mail-parser 1.1, and the crates require uuid 1.30
+  and cosmic-ext-nib-text 1.2.5.
+
 ## [8.0.1] - 2026-12-22
 
 ### Changed
